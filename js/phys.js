@@ -73,7 +73,25 @@ export class Body {
     p.gload = load / (s.m * 9.81); if (p.wire) { const S = p.S, sv = S?.sv; v.copy(p.v); if (sv) { v.x -= sv.x; v.z -= sv.z; } v.y = 0; const l = v.length(); if (l > .4) { v.multiplyScalar(-Math.min(27, l / dt * .3) * s.m / l); Fw.x += v.x; Fw.z += v.z; } }
   }
   water(dt, env) { // suya iniş: kaldırma, sürtünme, çarpma
-    const p = this.p; p.wet = 0; if (!env.sea || p.pos.y > 14 || p.agl0 > 0) return; const s = p.s, G = this.G; const wy_ = s.wy ?? -.35, N_ = this.sn ??= [[0, -.6, 2.3, .17, 1.3], [0, -.62, .6, .17, 1.5], [0, -.55, -1.2, .16, 1.4], [0, -.42, -3., .10, .9], [0, -.3, -4.6, .08, .6], [G.b * .33, wy_, G.cz, .09, 2.2], [-G.b * .33, wy_, G.cz, .09, 2.2], [G.b * .75, wy_ + .15, G.cz, .07, 1.4], [-G.b * .75, wy_ + .15, G.cz, .07, 1.4]]; for (const [x, y, z, k, A] of N_) { t.set(x, y, z).applyQuaternion(p.q).add(p.pos); const d = env.sea(t.x, t.z) - t.y; if (d <= 0) continue; p.wet += k; const vw = this.vel(x, y, z, n), l = vw.length(), sub = Math.min(1, d / .8), m = s.m * k, fl = (p.flood || 0); const c = m * sub * Math.min(.55 / dt, .16 * l + 1.1); { /* suya çarpma basıncı ve yüzeyde kayma: sığ açıda taş gibi seker */ const ic = Math.max(0, -vw.y), vf = Math.hypot(vw.x, vw.z), tr = cl(p.fwd.y + .09, 0, .35); const sl = Math.min(m * 60, 500 * A * sub * (ic * ic * 1.1 + vf * vf * tr * .30) * (1 - fl * .8)); this.at(x, y, z, 0, sl, 0); } this.at(x, y, z, -vw.x * c * .8, m * 9.81 * sub * (2.5 - fl * 2.0) - vw.y * Math.min(m / dt * .5, c * 2.4), -vw.z * c * .8); } }
+    const p = this.p; p.wet = 0; if (!env.sea || p.pos.y > 14 || p.agl0 > 0) return; const s = p.s, G = this.G; const wy_ = s.wy ?? -.35, N_ = this.sn ??= [[0, -.6, 2.3, .17, 1.3], [0, -.62, .6, .17, 1.5], [0, -.55, -1.2, .16, 1.4], [0, -.42, -3., .10, .9], [0, -.3, -4.6, .08, .6], [G.b * .33, wy_, G.cz, .09, 2.2], [-G.b * .33, wy_, G.cz, .09, 2.2], [G.b * .75, wy_ + .15, G.cz, .07, 1.4], [-G.b * .75, wy_ + .15, G.cz, .07, 1.4]];
+    for (const [x, y, z, k, A] of N_) {
+      t.set(x, y, z).applyQuaternion(p.q).add(p.pos);
+      const h = env.sea(t.x, t.z), d = h - t.y;
+      if (d <= 0) continue;
+      p.wet += k;
+      const vw = this.vel(x, y, z, n), sub = Math.min(1, d / .8), m = s.m * k, fl = p.flood || 0;
+      const sx = (env.sea(t.x + 3, t.z) - env.sea(t.x - 3, t.z)) / 6, sz = (env.sea(t.x, t.z + 3) - env.sea(t.x, t.z - 3)) / 6;
+      v.set(-sx, 1, -sz).normalize();
+      const vn = vw.dot(v), vf = Math.hypot(vw.x, vw.z), planing = cl(vf / 48, 0, 1) * cl(p.fwd.y + .04, 0, .22) * 3.5;
+      const lift = m * 9.81 * sub * (.92 + planing) * (1 - fl * .8), damp = Math.min(m / dt * .45, m * (2.4 + vf * .025) * sub), normal = Math.max(0, lift - vn * damp);
+      const drag = m * sub * Math.min(.55 / dt, .16 * vw.length() + 1.1) * (1 - fl * .7);
+      u.copy(vw).addScaledVector(v, -vn);
+      const force = u.multiplyScalar(-drag).addScaledVector(v, normal);
+      const impact = Math.max(0, -vn), skip = Math.min(m * 60, 500 * A * sub * (impact * impact * 1.1 + vf * vf * planing * .055) * (1 - fl * .8));
+      force.addScaledVector(v, skip);
+      this.at(x, y, z, force.x, force.y, force.z);
+    }
+  }
 }
 // ---------------------------------------------------------------- enkaz: parçalara ayrılan uçağın yapısal çözümü
 const worker = new Worker('js/fracWorker.js'), jobs = new Map(); let jid = 0; worker.onmessage = e => { const j = jobs.get(e.data.key); jobs.delete(e.data.key); if (j) j(e.data.P); };

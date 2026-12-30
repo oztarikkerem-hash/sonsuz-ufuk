@@ -25,6 +25,9 @@ GitHub Pages dagitimi `.github/workflows/pages.yml` ile `main` dalina her push't
 ## Rota ve fotograf
 - `js/rota.js`: serbest ucusta iki havalimani (kalkis ve varis) ve bitis kosulu. `js/foto.js`: fotograf makinesi (O), yildizlar, albumun kaydi (localStorage `su5`).
 - Agirlik hissi: `main.js` icinde `hv` suzgeci ve kamera; ayarlardaki `agir` yalniz kamerayi etkiler.
+- Ana menudeki `Gorevler`: silahsiz kiyi kesfi ve dusmandan kacis ile ucak gemisinden kalkilan, kanat arkadaslariyla ucusup dusmanlari dusurdukten sonra tekrar guverteye inilen gorevler. Gorev rotasi ve asama bilgisi HUD'da gosterilir.
+- `js/main.js`: dusman pilotlari hedef secimi, kursun onleme noktasi, tehdit analizi, kisa savunma manevrasi ve atis sonrasi acilma manevrasi uygular; yakin mesafede surekli daire cizmek yerine yeniden saldiriya hazirlanir.
+- `js/phys.js`: suya temas eden ucak govdesi dalga yuzeyinin egimini hesaba katar; batma, surtunme, planing ve temas kuvvetleri ucagin hizina ve suya giris acisina gore degisir.
 
 ## Arazi grafikleri (Blender)
 - `assets/zemin_a0-3.webp` (renk) ve `zemin_n0-3.webp` (R yukseklik, G/B kabartma): Blender'da modellenip ustten cekilmis 16 katman. Sira: cimen, orman, kaya, kum / kar, toprak, ucurum, funda / ekin, surulmus, bostan, bazalt / orman alti, moloz, dag yuzu, otlak. `js/gfx.js` icindeki `terrainMaterial` bunlari yerlestirir.
