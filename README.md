@@ -25,7 +25,7 @@ GitHub Pages dagitimi `.github/workflows/pages.yml` ile `main` dalina her push't
 ## Rota ve fotograf
 - `js/rota.js`: serbest ucusta iki havalimani (kalkis ve varis) ve bitis kosulu. `js/foto.js`: fotograf makinesi (O), yildizlar, albumun kaydi (localStorage `su5`).
 - Agirlik hissi: `main.js` icinde `hv` suzgeci ve kamera; ayarlardaki `agir` yalniz kamerayi etkiler.
-- Ana menudeki `Gorevler`: silahsiz kiyi kesfi ve dusmandan kacis ile ucak gemisinden kalkilan, kanat arkadaslariyla ucusup dusmanlari dusurdukten sonra tekrar guverteye inilen gorevler. Gorev rotasi ve asama bilgisi HUD'da gosterilir.
+- Ana menudeki `Gorevler`: 12 ayri sorti; silahsiz kiyi kesfi, kacis ve arama-kurtarma, birden cok dusman dalgali hava savunmasi, as pilotla duello ve kesif-sonrasi muharebe. Her kartta brifing ve gorev adimlari vardir. Rota isaretleri goreve gore degisir; eskort gorevlerinde kanat arkadaslarinin en az biri sag kalmalidir. Butun sortiler ucak gemisinde baslar ve guvertede guvenli durusla tamamlanir.
 - `js/main.js`: dusman pilotlari hedef secimi, kursun onleme noktasi, tehdit analizi, kisa savunma manevrasi ve atis sonrasi acilma manevrasi uygular; yakin mesafede surekli daire cizmek yerine yeniden saldiriya hazirlanir.
 - `js/phys.js`: suya temas eden ucak govdesi dalga yuzeyinin egimini hesaba katar; batma, surtunme, planing ve temas kuvvetleri ucagin hizina ve suya giris acisina gore degisir.
 

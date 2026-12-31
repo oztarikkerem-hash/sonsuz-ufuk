@@ -12,10 +12,18 @@ const L = [
   { id: 'gemi', n: 'Uçak gemisine iniş', d: 'Güvertedeki tele takıl', from: 'hava' },
 ];
 const MISSIONS = [
-  { id: 'mavi-hat', n: 'Mavi Hat Keşfi', d: 'Silahsız uçakla kıyı rotasındaki üç keşif kapısından geç ve uçak gemisine geri in.', type: 'recon', from: 'gemi', unarmed: true, route: 3, enemies: 1 },
-  { id: 'sessiz-kacis', n: 'Sessiz Kaçış', d: 'Silahsızken iki avcıdan kaç, 75 saniye hayatta kal ve taşıyıcıya dön.', type: 'escape', from: 'gemi', unarmed: true, route: 1, enemies: 2, time: 75 },
-  { id: 'konvoy-refakati', n: 'Konvoy Refakati', d: 'Kanat arkadaşlarınla düşmanları durdur; görev bitince taşıyıcıya güvenle in.', type: 'escort', from: 'gemi', allies: 2, enemies: 3 },
-  { id: 'guverte-dogfayti', n: 'Güverte Düellosu', d: 'Uçak gemisinden kalk, müttefiklerinle dört düşman ası alt et ve tekrar güverteye in.', type: 'dogfight', from: 'gemi', allies: 2, enemies: 4 },
+  { id: 'mavi-hat', n: 'Mavi Hat: Kıyı Haritalaması', role: 'Silahsız keşif', difficulty: 'Kolay', d: 'Ada zincirinin kıyı hattını alçaktan izle; dört işaretli geçişi tamamla ve taşıyıcıya dön.', brief: 'Fırtına, kıyıdaki telsiz istasyonlarını susturdu. Filo ilerlemeden önce sığlıkları ve koyları yeniden haritalaman gerekiyor. Silah taşımıyorsun; rotayı ve yakıtını iyi yönet.', tasks: ['Taşıyıcıdan kalkış yap', 'Dört kıyı geçişini sırayla tamamla', 'Silahsız olarak güverteye güvenli iniş yap'], type: 'recon', routeLabel: 'Kıyı sektörü', routePattern: 'arc', routeTurn: -.24, from: 'gemi', unarmed: true, route: 4 },
+  { id: 'sessiz-kacis', n: 'Sessiz Kaçış', role: 'Silahsız kaçış', difficulty: 'Zor', d: 'İki dar boğazdan geç, takipçilerini 60 saniye atlat ve güverteye sağ dön.', brief: 'Rapor uçağın düşman devriyesinin radarına girdi. Silahsızsın ve dost hava sahası uzakta. Önce işaretli boğazları aş, sonra takipçilerin saldırı hattını bozup taşıyıcıya dön.', tasks: ['İki boğazı sırayla geç', 'İki takipçiden 60 saniye boyunca kaç', 'Hareketli taşıyıcı güvertesine geri in'], type: 'escape', routeLabel: 'Kaçış koridoru', routePattern: 'zigzag', routeTurn: .35, from: 'gemi', unarmed: true, route: 2, time: 60, pursuers: 2, skill: .77 },
+  { id: 'safak-kuryesi', n: 'Şafak Kuryesi', role: 'Silahsız intikal', difficulty: 'Orta', d: 'Telsiz rölesine uğra, üç kontrol noktasını sırayla geç ve güverteye in.', brief: 'Öndeki keşif koluyla bağlantı kesildi. Şifre anahtarı taşıyan uçak sensin; hedefe ateş etme, rotayı tamamla ve taşıyıcıya veriyle geri dön.', tasks: ['Taşıyıcıdan şafak devriyesine kalk', 'Üç telsiz rölesi noktasından geç', 'Düşman devriyesinden kaçıp geri in'], type: 'recon', routeLabel: 'Telsiz rölesi', routePattern: 'zigzag', routeTurn: -.48, from: 'gemi', unarmed: true, route: 3, pursuers: 1, skill: .64 },
+  { id: 'ada-kurtarma', n: 'Ada Kurtarma Rotası', role: 'Silahsız arama-kurtarma', difficulty: 'Orta', d: 'Üç arama bölgesini tara, düşman devriyesinden uzak dur ve üs gemisine dön.', brief: 'Filo, ada gerisinden zayıf bir acil durum sinyali aldı. Silahsız uçağınla üç bölgeyi sırayla kontrol et. Temas kurduktan sonra alçak uçuşu bırak ve dönüş rotasında hayatta kal.', tasks: ['Üç arama sektörünü sırayla tara', 'Devriyeden 35 saniye kaç', 'Taşıyıcıya dönüp güvertede dur'], type: 'escape', routeLabel: 'Arama sektörü', routePattern: 'arc', routeTurn: .52, from: 'gemi', unarmed: true, route: 3, time: 35, pursuers: 1, skill: .72 },
+  { id: 'konvoy-refakati', n: 'Konvoy Refakati', role: 'Eskort / hava savunması', difficulty: 'Orta', d: 'Kanat arkadaşlarınla konvoyu koru; iki dalga düşman avcıyı durdur ve geri in.', brief: 'Müttefik ikmal gemileri açık deniz geçidinde. İki kanat arkadaşınla devriyeye çık; düşmanları konvoydan uzak tut. Eskort ekibinden en az bir uçak sağ kalmalı.', tasks: ['İki eskort uçağıyla devriye kur', 'İki düşman dalgasını temizle', 'En az bir kanat arkadaşını sağ tutup in'], type: 'escort', from: 'gemi', allies: 2, waves: [{ count: 2, skill: .62 }, { count: 2, skill: .72 }] },
+  { id: 'dis-hat', n: 'Dış Hat Hava Savunması', role: 'Önleme', difficulty: 'Zor', d: 'İki takviye dalgasını, müttefik devriyesi dağılmadan karşıla.', brief: 'Radar, taşıyıcı grubuna yaklaşan iki ayrı düşman kolu tespit etti. İlk teması hızlı kes; ikinci dalga gelmeden mühimmatını ve irtifanı yönet. Devriye uçağını koru.', tasks: ['Önleme devriyesine katıl', 'İki dalgada beş düşman uçağını düşür', 'Dost devriye kaybolmadan taşıyıcıya dön'], type: 'escort', from: 'gemi', allies: 1, waves: [{ count: 2, skill: .78 }, { count: 3, skill: .84 }] },
+  { id: 'kanat-kanada', n: 'Kanat Kanada', role: 'Müttefiklerle it dalaşı', difficulty: 'Orta', d: 'Üç kişilik devriyeye katıl ve yaklaşan düşman kolunu birlikte dağıt.', brief: 'Bir dost filosu düşman avcılarıyla temas halinde. Tek başına kahramanlık değil, formasyonu koruyup tehdidi paylaşmak önemli. Devriye ekibiyle birlikte hava sahasını temizle ve taşıyıcıya dön.', tasks: ['Üç kanat arkadaşıyla kalkış yap', 'Yaklaşan düşman kolunu dağıt', 'Formasyonu koruyarak güverteye dön'], type: 'dogfight', from: 'gemi', allies: 3, waves: [{ count: 3, skill: .7 }] },
+  { id: 'kesisme-noktasi', n: 'Kesişme Noktası', role: 'Muharebe hava devriyesi', difficulty: 'Zor', d: 'Üç düşman kolunu karşıla; her dalga arasında yeniden konumlanıp güverteye dön.', brief: 'Düşmanlar adalar arasındaki geçidi kullanıyor. Üç dalga halinde gelecekler. Her çarpışmadan sonra irtifa ve enerji avantajını yeniden kur; son kol dağıtılınca taşıyıcıya in.', tasks: ['İlk iki uçaklı kolu karşıla', 'İrtifa kazanıp iki takviye dalgasını durdur', 'Taşıyıcıya yaklaş ve güvertede dur'], type: 'combat', from: 'gemi', waves: [{ count: 2, skill: .74 }, { count: 2, skill: .82 }, { count: 2, skill: .88 }] },
+  { id: 'asin-izinde', n: 'Asın İzinde', role: 'As pilotla düello', difficulty: 'Çok zor', d: 'Önce düşman asını, ardından onun koruma kolunu alt et ve iniş yap.', brief: 'Düşman filosunun deneyimli bir lideri devriye rotasını kesiyor. İlk karşılaşmada acele etme; saldırı geçişinden sonra ayrıl ve yeniden pozisyon al. As düşünce iki koruması yaklaşacak.', tasks: ['Deneyimli düşman asını tek başına alt et', 'İki koruma uçağına karşı yeniden konumlan', 'Hasarlı uçağı taşıyıcıya indir'], type: 'combat', from: 'gemi', waves: [{ count: 1, skill: .98 }, { count: 2, skill: .85 }] },
+  { id: 'harita-ve-kalkan', n: 'Harita ve Kalkan', role: 'Keşif + muharebe', difficulty: 'Zor', d: 'Üç kıyı işaretini doğrula, ardından bölgeye gelen düşman kolunu durdur.', brief: 'Dost birlikler kıyıdan ilerleyecek. Önce rotadaki üç noktayı doğrulayarak güvenli koridoru belirle; sonra gelen avcıları karşıla. Bu görevde keşif ve hava muharebesi aynı sortinin parçası.', tasks: ['Üç kıyı işaretini sırayla doğrula', 'Üç uçaklı saldırı kolunu kes', 'Kanat arkadaşınla taşıyıcıya dön'], type: 'sortie', routeLabel: 'Koridor işareti', routePattern: 'arc', routeTurn: -.62, from: 'gemi', route: 3, allies: 1, waves: [{ count: 3, skill: .8 }] },
+  { id: 'kiyi-devriyesi', n: 'Kıyı Devriyesi', role: 'Önleme + geri dönüş', difficulty: 'Orta', d: 'Kıyı hattındaki iki kontrol noktasını uç, devriye uçağını yakala ve taşıyıcıya dön.', brief: 'Düşman keşif uçakları kıyı hattını gözlüyor. İki noktayı sırayla geçip devriye kolunu durdur; gereksiz kovalamacaya girme. Görev ancak güverteye güvenli inişle tamamlanır.', tasks: ['Kıyı hattındaki iki noktadan geç', 'İki keşif uçağını durdur', 'Taşıyıcıya kontrollü yaklaş ve iniş yap'], type: 'sortie', routeLabel: 'Kıyı kontrol noktası', routePattern: 'zigzag', routeTurn: .78, from: 'gemi', route: 2, waves: [{ count: 2, skill: .68 }] },
+  { id: 'son-guverte-nobeti', n: 'Son Güverte Nöbeti', role: 'Taşıyıcı savunması', difficulty: 'Çok zor', d: 'Taşıyıcıdan uzaklaşmadan saldırı kolunu kes; sonrasında hareketli güverteye iniş yap.', brief: 'Düşman kolu gemi grubuna çok yaklaştı. Dışarıda uzun süre kalamazsın: saldırı uçaklarını taşıyıcıya ulaşmadan düşür ve alçak, hareketli güverteye kontrollü yaklaş.', tasks: ['İki düşman saldırı uçağını durdur', 'Taşıyıcı grubunun yakınında kal', 'Hareketli güverteye güvenli iniş yap'], type: 'combat', from: 'gemi', allies: 2, waves: [{ count: 2, skill: .9 }] },
 ];
 export class Camp {
   constructor(api) { Object.assign(this, api); this.T = []; this.on = null; this.hint = ''; }
@@ -27,12 +35,22 @@ export class Camp {
   stop() { this.T.forEach(o => this.g.scene.remove(o.m)); this.T = []; this.on = null; this.hint = ''; this.mark = null; }
   lesson(id) { return L.find(l => l.id === id); }
   mission(id) { return MISSIONS.find(m => m.id === id); }
+  wave() {
+    const S = this.state, M = this.op, spec = M.waves?.[S.wave + 1];
+    if (!spec) return false;
+    S.wave++;
+    for (let i = 0; i < spec.count; i++) {
+      const e = this.spawn(1, this.foe(), 2100 + i * 260, spec.skill);
+      e.skill = Math.max(e.skill, spec.skill);
+    }
+    return true;
+  }
   start(id) {
     const G = this.G; this.s = W.site(0, 0); this.on = this.lesson(id) || this.mission(id); this.op = this.mission(id); this.st = 0; this.t0 = G.t; this.end = 0; this.k0 = 0; this.state = null; const P = G.P, s = this.s, air = (x, z, y, tx, tz) => { const [X, Z] = this.loc(x, z), [TX, TZ] = this.loc(tx, tz); P.pos.set(X, Math.max(y + s.h, W.height(X, Z) + 260), Z); const d = new V3(TX - X, 0, TZ - Z).normalize(); P.q.setFromUnitVectors(new V3(0, 0, 1), d); P.v.copy(d).multiplyScalar(110); P.axes(); this.look(d.x, d.y, d.z); };
     if (this.op) {
       const carrier = G.ships.find(q => q.k === 'carrier' && !q.dead);
       if (!carrier) { this.say('Görev başlatılamadı', 'Bu bölgede uçak gemisi bulunamadı'); this.finish(false); this.on = this.op = null; return; }
-      this.state = { phase: 'launch', passed: 0, elapsed: 0, prev: P.pos.clone() };
+      this.state = { phase: 'launch', passed: 0, elapsed: 0, prev: P.pos.clone(), wave: -1 };
       if (this.op.unarmed) {
         P.noWeapons = true;
         P.guns.forEach(q => { q.ammo = 0; });
@@ -40,15 +58,14 @@ export class Camp {
         P.rk = [];
         P.weigh();
       }
-      const fwd = new V3(Math.sin(carrier.h), 0, Math.cos(carrier.h)), right = new V3(fwd.z, 0, -fwd.x), count = this.op.route || 0;
+      const routeHeading = carrier.h + (this.op.routeTurn || 0), fwd = new V3(Math.sin(routeHeading), 0, Math.cos(routeHeading)), right = new V3(fwd.z, 0, -fwd.x), count = this.op.route || 0;
       for (let i = 0; i < count; i++) {
-        const d = 1700 + i * 2200, side = (i % 2 ? -1 : 1) * 450, pos = carrier.pos.clone().addScaledVector(fwd, d).addScaledVector(right, side);
+        const d = (this.op.routeStart || 1700) + i * (this.op.routeGap || 2200), curve = this.op.routeCurve || 750, side = this.op.routePattern === 'arc' ? Math.sin((i + 1) / (count + 1) * Math.PI) * curve : (i % 2 ? -1 : 1) * curve, pos = carrier.pos.clone().addScaledVector(fwd, d).addScaledVector(right, side);
         pos.y = Math.max(W.height(pos.x, pos.z) + 550, 650 + i * 80);
         this.put('halka', pos, Math.atan2(fwd.x, fwd.z));
       }
-      for (let i = 0; i < this.op.allies; i++) this.spawn(0, P.id, 1200 + i * 180, .78);
-      for (let i = 0; i < this.op.enemies; i++) { const e = this.spawn(1, this.foe(), 1900 + i * 240, .82 + Math.min(.15, i * .025)); e.skill = Math.max(e.skill, .78); }
-      this.say(this.op.n, 'Kalkış için gaz ver. Müttefiklerin ve görev göstergesini takip et');
+      for (let i = 0; i < (this.op.allies || 0); i++) this.spawn(0, P.id, 1200 + i * 180, .72);
+      this.say(this.op.n, 'Kalkış için gaz ver. Görev göstergesini ve kanat arkadaşlarını takip et');
       return;
     }
     if (id === 'manevra') { const N = 8; for (let i = 0; i < N; i++) { const a = i / N * 6.283 + .4, R = 1500 + 260 * Math.sin(i * 2.1), [X, Z] = this.loc(-160 + Math.cos(a) * R, Math.sin(a) * R); const a2 = (i + .02) / N * 6.283 + .4, [X2, Z2] = this.loc(-160 + Math.cos(a2) * R, Math.sin(a2) * R); this.put('halka', new V3(X, Math.max(W.height(X, Z), s.h) + 230 + 95 * Math.sin(i * 1.7), Z), Math.atan2(X2 - X, Z2 - Z)); } air(-160 + 1500 * Math.cos(.15) , 1500 * Math.sin(.15) - 750, 260, -160 + 1500 * Math.cos(.4), 1500 * Math.sin(.4)); }
@@ -74,33 +91,70 @@ export class Camp {
     if (S.phase === 'launch') {
       this.hint = 'Uçak gemisinden kalkış yap';
       if (P.gnd) return;
-      S.phase = 'outbound';
-      this.say('Havalandın', M.type === 'recon' ? 'Keşif rotasındaki halkaları sırayla geç' : 'Hedefe ilerle; düşmanları ve hızını takip et');
+      S.phase = M.route ? 'route' : M.type === 'recon' ? 'return' : 'combat';
+      this.say('Havalandın', M.brief);
+      for (let i = 0; i < (M.pursuers || 0); i++) {
+        const e = this.spawn(1, this.foe(), 2300 + i * 280, M.skill || .7);
+        e.skill = Math.max(e.skill, M.skill || .7);
+      }
+      if (S.phase === 'combat') this.wave();
     }
     const live = G.planes.filter(q => q.team === 1 && !q.dead && !q.gone);
-    if (M.type === 'recon' || M.type === 'escape') {
+    if (M.type === 'recon' || M.type === 'escape' || M.type === 'sortie') {
       const rings = this.T.filter(q => q.k === 'halka' && q.hp > 0), ring = rings[0];
-      if (ring) {
+      if (ring && S.phase === 'route') {
         this.mark = ring.pos;
-        this.hint = M.type === 'recon' ? `Keşif noktası ${S.passed + 1}/${M.route}: halkadan geç` : 'İşaretli rotayı geç ve düşmanlardan kaç';
+        this.hint = `${M.routeLabel || 'Kontrol noktası'} ${S.passed + 1}/${M.route}: halkadan geç`;
         const a = S.prev.clone().sub(ring.pos), b = P.pos.clone().sub(ring.pos), axial = a.x * Math.sin(ring.a) + a.z * Math.cos(ring.a), next = b.x * Math.sin(ring.a) + b.z * Math.cos(ring.a);
         if (Math.sign(axial) !== Math.sign(next) && Math.abs(axial) < 48 && Math.abs(next) < 48 && b.length() < 48) {
           ring.hp = 0; ring.m.visible = false; S.passed++; this.say('Keşif noktası tamam', `${S.passed}/${M.route}`);
         }
-      } else if (M.type === 'recon') {
-        S.phase = 'return'; this.mark = carrier.pos; this.hint = 'Keşif tamamlandı; uçak gemisine dön ve güverteye in';
-      } else if (S.phase === 'outbound') {
+      } else if (!ring && S.phase === 'route' && M.type === 'recon') {
+        S.phase = 'return'; this.mark = carrier.pos; this.say('Keşif tamamlandı', 'Uçak gemisine dön ve güverteye in');
+      } else if (!ring && S.phase === 'route' && M.type === 'escape') {
         S.phase = 'evade'; S.elapsed = 0; this.mark = null;
+        this.say(`${M.routeLabel || 'Rota'} tamamlandı`, 'Şimdi takipçilerini atlat');
+      } else if (!ring && S.phase === 'route' && M.type === 'sortie') {
+        S.phase = 'combat'; this.wave(); this.say('Rota doğrulandı', 'Düşman kolunu durdur');
       } else if (S.phase === 'evade') {
         S.elapsed += dt; this.hint = `Düşmanlardan kaç: ${Math.ceil(M.time - S.elapsed)} sn`;
         if (S.elapsed >= M.time) { S.phase = 'return'; this.mark = carrier.pos; this.say('Takip atlatıldı', 'Uçak gemisine dön ve güverteye in'); }
+      } else if (S.phase === 'route') {
+        this.mark = ring?.pos || carrier.pos;
+        this.hint = `${M.routeLabel || 'Kontrol noktası'} ${S.passed + 1}/${M.route}: rotada kal`;
       }
-      if (live.length && M.type === 'recon') this.hint += ` · ${live.length} düşman yakında`;
-    } else if (S.phase === 'outbound') {
-      this.hint = live.length ? `Hava sahasını temizle: ${live.length} düşman kaldı` : 'Hava sahası temiz; uçak gemisine dön';
-      if (!live.length) { S.phase = 'return'; this.mark = carrier.pos; this.say('Hava sahası temiz', 'Uçak gemisine dön ve güverteye in'); }
-      else this.mark = live.reduce((a, b) => a.pos.distanceTo(P.pos) < b.pos.distanceTo(P.pos) ? a : b).pos;
-    } else if (S.phase === 'return') {
+      if (S.phase === 'route' && ring) {
+        this.mark = ring.pos;
+        this.hint = `${M.routeLabel || 'Kontrol noktası'} ${S.passed + 1}/${M.route}: halkadan geç`;
+      }
+      if (M.type === 'recon' && live.length && S.phase !== 'return') this.hint += ` · ${live.length} düşman yakında`;
+    }
+    if (M.type === 'combat' || M.type === 'escort' || M.type === 'dogfight' || M.type === 'sortie') {
+      const wingmen = G.planes.filter(q => q.team === 0 && !q.player && !q.dead && !q.gone);
+      if (M.type === 'escort' && S.phase !== 'launch' && !wingmen.length) {
+        this.hint = 'Eskort kolu kaybedildi; görev başarısız';
+        this.finish(false);
+        return;
+      }
+      if (S.phase === 'combat') {
+        if (live.length) {
+          this.mark = live.reduce((a, b) => a.pos.distanceTo(P.pos) < b.pos.distanceTo(P.pos) ? a : b).pos;
+          this.hint = `Düşman dalgası ${S.wave + 1}/${M.waves.length}: ${live.length} uçak kaldı`;
+          if (M.type === 'escort') this.hint += ` · eskort ${wingmen.length} uçak`;
+        } else if (S.wave + 1 < M.waves.length) {
+          S.phase = 'reinforcements'; S.elapsed = 0; this.mark = carrier.pos;
+          this.say('Yeni düşman kolu tespit edildi', 'İrtifanı koru; takviye birazdan geliyor');
+        } else {
+          S.phase = 'return'; this.mark = carrier.pos;
+          this.say('Hava sahası temiz', 'Uçak gemisine dön ve güverteye in');
+        }
+      } else if (S.phase === 'reinforcements') {
+        S.elapsed += dt; this.mark = carrier.pos;
+        this.hint = `Takviye dalgası yaklaşıyor: ${Math.max(0, 5 - Math.floor(S.elapsed))} sn`;
+        if (S.elapsed >= 5) { this.wave(); S.phase = 'combat'; this.say('Takviye geldi', 'Düşman kolunu durdur'); }
+      }
+    }
+    if (S.phase === 'return') {
       this.mark = carrier.pos; this.hint = 'Uçak gemisine dön, tele takıl ve güvertede dur';
     }
     if (S.phase === 'return' && P.gnd && P.S?.t === 'deck' && Math.abs(P.vf) < .6 && P.thr < .08) this.complete();
