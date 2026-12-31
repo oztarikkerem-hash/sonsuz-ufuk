@@ -24,15 +24,18 @@ const MISSIONS = [
   { id: 'harita-ve-kalkan', n: 'Harita ve Kalkan', role: 'Keşif + muharebe', difficulty: 'Zor', d: 'Üç kıyı işaretini doğrula, ardından bölgeye gelen düşman kolunu durdur.', brief: 'Dost birlikler kıyıdan ilerleyecek. Önce rotadaki üç noktayı doğrulayarak güvenli koridoru belirle; sonra gelen avcıları karşıla. Bu görevde keşif ve hava muharebesi aynı sortinin parçası.', tasks: ['Üç kıyı işaretini sırayla doğrula', 'Üç uçaklı saldırı kolunu kes', 'Kanat arkadaşınla taşıyıcıya dön'], type: 'sortie', routeLabel: 'Koridor işareti', routePattern: 'arc', routeTurn: -.62, from: 'gemi', route: 3, allies: 1, waves: [{ count: 3, skill: .8 }] },
   { id: 'kiyi-devriyesi', n: 'Kıyı Devriyesi', role: 'Önleme + geri dönüş', difficulty: 'Orta', d: 'Kıyı hattındaki iki kontrol noktasını uç, devriye uçağını yakala ve taşıyıcıya dön.', brief: 'Düşman keşif uçakları kıyı hattını gözlüyor. İki noktayı sırayla geçip devriye kolunu durdur; gereksiz kovalamacaya girme. Görev ancak güverteye güvenli inişle tamamlanır.', tasks: ['Kıyı hattındaki iki noktadan geç', 'İki keşif uçağını durdur', 'Taşıyıcıya kontrollü yaklaş ve iniş yap'], type: 'sortie', routeLabel: 'Kıyı kontrol noktası', routePattern: 'zigzag', routeTurn: .78, from: 'gemi', route: 2, waves: [{ count: 2, skill: .68 }] },
   { id: 'son-guverte-nobeti', n: 'Son Güverte Nöbeti', role: 'Taşıyıcı savunması', difficulty: 'Çok zor', d: 'Taşıyıcıdan uzaklaşmadan saldırı kolunu kes; sonrasında hareketli güverteye iniş yap.', brief: 'Düşman kolu gemi grubuna çok yaklaştı. Dışarıda uzun süre kalamazsın: saldırı uçaklarını taşıyıcıya ulaşmadan düşür ve alçak, hareketli güverteye kontrollü yaklaş.', tasks: ['İki düşman saldırı uçağını durdur', 'Taşıyıcı grubunun yakınında kal', 'Hareketli güverteye güvenli iniş yap'], type: 'combat', from: 'gemi', allies: 2, waves: [{ count: 2, skill: .9 }] },
+  { id: 'topcu-nobeti', n: 'Çelik Kalkan', role: 'Gemi uçaksavar topçusu', difficulty: 'Orta', d: 'Uçağa binmeden muhrip uçaksavarına geç; üç yaklaşma kolunu gemi grubuna ulaşmadan durdur.', brief: 'Uçuş güvertesi hasarlı. Muhripteki Oerlikon topunu devral; yaklaşan uçakların önüne ateş et, kısa seri kullan ve her dalga arasında hedef sektörünü değiştir.', tasks: ['Muhrip uçaksavar mevziisine geç', 'Üç dalgadaki düşmanları gemilere yaklaşmadan vur', 'Mühimmat ve gemi grubunu koru'], type: 'aa', from: 'gemi', waves: [{ count: 3, skill: .62, roles: ['raider', 'interceptor', 'survivor'] }, { count: 3, skill: .7, roles: ['interceptor', 'raider', 'raider'] }, { count: 4, skill: .76, roles: ['interceptor', 'survivor', 'raider', 'raider'] }] },
+  { id: 'konvoy-topcu-refakati', n: 'Gece Konvoyu', role: 'Uçaksavar savunması', difficulty: 'Zor', d: 'Konvoyun yanında kalan muhripten iki yönden gelen uçakları düşür; dost gemileri vurma.', brief: 'Alacakaranlıkta konvoy radarda iki ayrı saldırı kolu yakaladı. Muhrip topunda sektörünü çevir, hedefin önüne nişan al ve dost uçakların ateş hattını kesme. Konvoyu koruyabilirsen görev tamamlanır.', tasks: ['Muhripte topçu mevziisini devral', 'İki yönden gelen saldırı kollarını durdur', 'Konvoy gemileri batmadan savunmayı tamamla'], type: 'aa', from: 'gemi', waves: [{ count: 4, skill: .74, roles: ['raider', 'raider', 'interceptor', 'survivor'] }, { count: 5, skill: .82, roles: ['interceptor', 'interceptor', 'raider', 'survivor', 'raider'] }] },
 ];
 export class Camp {
   constructor(api) { Object.assign(this, api); this.T = []; this.on = null; this.hint = ''; }
   list() { return L; } missions() { return MISSIONS; } done() { try { return JSON.parse(localStorage.getItem('su3') || '{}'); } catch { return {}; } }
+  profile() { try { const p = JSON.parse(localStorage.getItem('su7') || '{}'); return p && typeof p === 'object' ? p : {}; } catch { return {}; } }
   loc(x, z) { const s = this.s; return [s.x + x * s.c + z * s.s, s.z - x * s.s + z * s.c]; }
   land(x, z) { for (let i = 0; i < 60; i++) { const a = i * 2.4, r = i * 26, [X, Z] = this.loc(x + Math.cos(a) * r, z + Math.sin(a) * r), h = W.height(X, Z); if (h < 3) continue; const g = Math.hypot(W.height(X + 8, Z) - h, W.height(X, Z + 8) - h) / 8; if (g < .16 + i * .006 && !this.T.some(q => Math.hypot(q.pos.x - X, q.pos.z - Z) < 40)) return new V3(X, h, Z); } return null; }
   put(k, pos, a = 0) { const D = { Hedef_Pano: [90, 4.6, 4.4], Hedef_Ucak: [120, 5, 2], Hedef_Tank: [260, 3.4, 1.4], Balon: [45, 5.6, 0], halka: [1, 27, 0] }[k]; let m; if (k === 'halka') { m = new THREE.Group(); const r = new THREE.Mesh(new THREE.TorusGeometry(27, .75, 10, 72), this.rm ??= new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 1.1, .16), transparent: true, opacity: .92 })); m.add(r); } else { m = this.ord[k].clone(); if (k === 'Balon') { const h = pos.y - W.height(pos.x, pos.z), c = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, h, 4), new THREE.MeshBasicMaterial({ color: 0x22262a })); c.position.y = -9.4 - (h - 9.4) / 2; c.scale.y = (h - 9.4) / h; m.add(c); } } m.rotation.y = a; this.g.scene.add(m); const o = { k, m, pos: pos.clone(), hp: D[0], mx: D[0], r: D[1], cy: D[2], a, b0: pos.y, v: 0 }; this.T.push(o); this.seat(o); return o; }
   seat(o) { o.m.position.set(o.pos.x - this.org.x, o.pos.y, o.pos.z - this.org.z); } shift() { this.T.forEach(o => this.seat(o)); }
-  stop() { this.T.forEach(o => this.g.scene.remove(o.m)); this.T = []; this.on = null; this.hint = ''; this.mark = null; }
+  stop() { this.T.forEach(o => this.g.scene.remove(o.m)); this.T = []; if (this.aa && this.G.P?.body?.b) this.G.P.body.b.setGravityScale(1, true); if (this.aa && this.G.P?.m) { this.G.P.m.visible = true; this.G.P.god = false; } this.on = null; this.aa = null; this.hint = ''; this.mark = null; }
   lesson(id) { return L.find(l => l.id === id); }
   mission(id) { return MISSIONS.find(m => m.id === id); }
   wave() {
@@ -41,12 +44,13 @@ export class Camp {
     S.wave++;
     for (let i = 0; i < spec.count; i++) {
       const e = this.spawn(1, this.foe(), 2100 + i * 260, spec.skill);
-      e.skill = Math.max(e.skill, spec.skill);
+      e.skill = Math.max(e.skill, cl(spec.skill + (Math.random() - .5) * .08, .4, .98));
+      e.aiRole = spec.roles?.[i] || (i % 3 === 0 ? 'interceptor' : i % 3 === 1 ? 'raider' : 'survivor');
     }
     return true;
   }
   start(id) {
-    const G = this.G; this.s = W.site(0, 0); this.on = this.lesson(id) || this.mission(id); this.op = this.mission(id); this.st = 0; this.t0 = G.t; this.end = 0; this.k0 = 0; this.state = null; const P = G.P, s = this.s, air = (x, z, y, tx, tz) => { const [X, Z] = this.loc(x, z), [TX, TZ] = this.loc(tx, tz); P.pos.set(X, Math.max(y + s.h, W.height(X, Z) + 260), Z); const d = new V3(TX - X, 0, TZ - Z).normalize(); P.q.setFromUnitVectors(new V3(0, 0, 1), d); P.v.copy(d).multiplyScalar(110); P.axes(); this.look(d.x, d.y, d.z); };
+    const G = this.G; this.s = W.site(0, 0); this.on = this.lesson(id) || this.mission(id); this.op = this.mission(id); this.st = 0; this.t0 = G.t; this.end = 0; this.k0 = 0; this.state = null; this.aa = null; this.awardResult = null; this.variant = { heading: (Math.random() - .5) * .28, spacing: .88 + Math.random() * .24, side: (Math.random() - .5) * 520, turbulence: this.op ? Math.random() * .45 : 0 }; const P = G.P, s = this.s, air = (x, z, y, tx, tz) => { const [X, Z] = this.loc(x, z), [TX, TZ] = this.loc(tx, tz); P.pos.set(X, Math.max(y + s.h, W.height(X, Z) + 260), Z); const d = new V3(TX - X, 0, TZ - Z).normalize(); P.q.setFromUnitVectors(new V3(0, 0, 1), d); P.v.copy(d).multiplyScalar(110); P.axes(); this.look(d.x, d.y, d.z); };
     if (this.op) {
       const carrier = G.ships.find(q => q.k === 'carrier' && !q.dead);
       if (!carrier) { this.say('Görev başlatılamadı', 'Bu bölgede uçak gemisi bulunamadı'); this.finish(false); this.on = this.op = null; return; }
@@ -58,13 +62,24 @@ export class Camp {
         P.rk = [];
         P.weigh();
       }
-      const routeHeading = carrier.h + (this.op.routeTurn || 0), fwd = new V3(Math.sin(routeHeading), 0, Math.cos(routeHeading)), right = new V3(fwd.z, 0, -fwd.x), count = this.op.route || 0;
+      if (this.op.type === 'aa') {
+        const ship = G.ships.find(q => q.k === 'muhrip' && !q.foe && !q.dead), gun = ship?.tp.L.find(q => q.k === 'Oerl');
+        if (!ship || !gun) { this.say('Görev başlatılamadı', 'Uçaksavar topu hazır değil'); this.finish(false); this.on = this.op = null; return; }
+        this.aa = { ship, q: gun, yaw: 0, elev: .28, shots: 0 };
+        this.state = { phase: 'combat', passed: 0, elapsed: 0, prev: P.pos.clone(), wave: -1 };
+        P.noWeapons = true; P.m.visible = false; P.god = true; P.thr = 0; P.body.b.setGravityScale(0, true);
+        this.wave();
+        this.say(this.op.n, 'Muhrip uçaksavarındasın: fareyle nişan al, sol tıkla kısa seri ateş et');
+        return;
+      }
+      const routeHeading = carrier.h + (this.op.routeTurn || 0) + this.variant.heading, fwd = new V3(Math.sin(routeHeading), 0, Math.cos(routeHeading)), right = new V3(fwd.z, 0, -fwd.x), count = this.op.route || 0;
       for (let i = 0; i < count; i++) {
-        const d = (this.op.routeStart || 1700) + i * (this.op.routeGap || 2200), curve = this.op.routeCurve || 750, side = this.op.routePattern === 'arc' ? Math.sin((i + 1) / (count + 1) * Math.PI) * curve : (i % 2 ? -1 : 1) * curve, pos = carrier.pos.clone().addScaledVector(fwd, d).addScaledVector(right, side);
+        const d = ((this.op.routeStart || 1700) + i * (this.op.routeGap || 2200)) * this.variant.spacing, curve = (this.op.routeCurve || 750) + this.variant.side, side = this.op.routePattern === 'arc' ? Math.sin((i + 1) / (count + 1) * Math.PI) * curve : (i % 2 ? -1 : 1) * curve, pos = carrier.pos.clone().addScaledVector(fwd, d).addScaledVector(right, side);
         pos.y = Math.max(W.height(pos.x, pos.z) + 550, 650 + i * 80);
         this.put('halka', pos, Math.atan2(fwd.x, fwd.z));
       }
-      for (let i = 0; i < (this.op.allies || 0); i++) this.spawn(0, P.id, 1200 + i * 180, .72);
+      for (let i = 0; i < (this.op.allies || 0); i++) { const ally = this.spawn(0, P.id, 1200 + i * 180, .72); ally.aiRole = 'guardian'; }
+      this.state.allyStart = this.op.allies || 0;
       this.say(this.op.n, 'Kalkış için gaz ver. Görev göstergesini ve kanat arkadaşlarını takip et');
       return;
     }
@@ -82,10 +97,48 @@ export class Camp {
   near(p, r) { return this.T.some(o => o.k !== 'halka' && o.hp > 0 && o.pos.distanceToSquared(p) < (o.r + r) ** 2); }
   blast(c, R, D) { for (const o of this.T) if (o.k !== 'halka' && o.hp > 0) { const d = Math.max(0, o.pos.distanceTo(c) - o.r); if (d < R * 1.6) { this.hurt(o, D * (1 - d / (R * 1.6))); this.G.hm = this.G.t; } } }
   win() { if (this.end) return; const s = this.G.t - this.t0, D = this.done(), id = this.on.id; if (!D[id] || s < D[id]) D[id] = Math.round(s * 10) / 10; try { localStorage.setItem('su3', JSON.stringify(D)); } catch { } this.end = this.G.t; this.hint = 'Ders tamamlandı. ' + key('KeyP') + ': menü, ya da uçmaya devam et'; this.say('Ders tamamlandı', Math.round(s) + ' saniye'); this.mark = null; }
-  complete() { if (this.end) return; const s = this.G.t - this.t0, D = this.done(); D[this.on.id] = Math.round(s * 10) / 10; try { localStorage.setItem('su3', JSON.stringify(D)); } catch { } this.end = this.G.t; this.finish(true); }
+  complete() {
+    if (this.end) return;
+    const elapsed = this.G.t - this.t0, D = this.done(); D[this.on.id] = !D[this.on.id] || elapsed < D[this.on.id] ? Math.round(elapsed * 10) / 10 : D[this.on.id];
+    try { localStorage.setItem('su3', JSON.stringify(D)); } catch { }
+    const allies = this.G.planes.filter(q => q.team === 0 && !q.player && !q.dead && !q.gone).length;
+    const clean = this.op.type === 'aa' ? this.G.kills >= this.op.waves.reduce((n, w) => n + w.count, 0) * .6 : this.G.P.hp > this.G.P.s.hp * .55 && allies >= (this.state.allyStart || 0);
+    const stars = clean ? 3 : this.G.P.hp > this.G.P.s.hp * .25 ? 2 : 1, xp = 100 + stars * 60 + this.G.kills * 20, profile = this.profile();
+    profile.rep = (profile.rep || 0) + xp; profile.runs = (profile.runs || 0) + 1; profile.completed = (profile.completed || 0) + 1; profile.kills = (profile.kills || 0) + this.G.kills; profile.missions ||= {};
+    const previous = profile.missions[this.on.id] || { stars: 0, best: 0, runs: 0, attempts: 0, failures: 0 };
+    profile.missions[this.on.id] = { stars: Math.max(previous.stars || 0, stars), best: !previous.best || elapsed < previous.best ? Math.round(elapsed) : previous.best, runs: (previous.runs || 0) + 1, attempts: (previous.attempts || 0) + 1, failures: previous.failures || 0 };
+    profile.badges = [...new Set([...(profile.badges || []), ...(profile.rep >= 500 ? ['Deniz Muhafızı'] : []), ...(profile.rep >= 1200 ? ['Filo Ası'] : [])])];
+    try { localStorage.setItem('su7', JSON.stringify(profile)); } catch { }
+    this.awardResult = { stars, xp, rep: profile.rep, kills: this.G.kills };
+    this.end = this.G.t; this.finish(true);
+  }
+  recordFailure() {
+    if (!this.op || this.end) return;
+    const profile = this.profile(); profile.runs = (profile.runs || 0) + 1; profile.failures = (profile.failures || 0) + 1; profile.kills = (profile.kills || 0) + this.G.kills; profile.missions ||= {};
+    const previous = profile.missions[this.op.id] || { stars: 0, best: 0, runs: 0, attempts: 0, failures: 0 };
+    profile.missions[this.op.id] = { ...previous, attempts: (previous.attempts || 0) + 1, failures: (previous.failures || 0) + 1 };
+    try { localStorage.setItem('su7', JSON.stringify(profile)); } catch { }
+    this.end = this.G.t;
+  }
   missionUpdate(dt) {
     const G = this.G, P = G.P, S = this.state, M = this.op;
     if (!P || !S || this.end) return;
+    if (M.type === 'aa') {
+      if (!G.ships.some(q => q.k === 'carrier' && !q.dead)) { this.hint = 'Uçak gemisi kaybedildi; görev başarısız'; this.finish(false); return; }
+      if (!this.aa || this.aa.ship.dead) { this.hint = 'Muhrip kaybedildi; savunma görevi başarısız'; this.finish(false); return; }
+      const live = G.planes.filter(q => q.team === 1 && !q.dead && !q.gone);
+      if (S.phase === 'combat') {
+        if (live.length) {
+          const target = live.reduce((a, b) => a.pos.distanceTo(this.aa.ship.pos) < b.pos.distanceTo(this.aa.ship.pos) ? a : b);
+          this.mark = target.pos; this.hint = `Dalga ${S.wave + 1}/${M.waves.length} · ${live.length} uçak · ${G.kills} düşürüldü`;
+        } else if (S.wave + 1 < M.waves.length) { S.phase = 'reinforcements'; S.elapsed = 0; this.mark = null; this.say('Yeni saldırı kolu tespit edildi', 'Tareti diğer sektöre çevir'); }
+        else { this.complete(); return; }
+      } else if (S.phase === 'reinforcements') {
+        S.elapsed += dt; this.hint = `Yeni kol yaklaşıyor: ${Math.max(0, 6 - Math.floor(S.elapsed))} sn`;
+        if (S.elapsed >= 6) { this.wave(); S.phase = 'combat'; this.say('Saldırı kolu menzilde', 'Kısa seri ateş et ve hedefin önüne nişan al'); }
+      }
+      return;
+    }
     const carrier = G.ships.find(q => q.k === 'carrier' && !q.dead);
     if (!carrier) { this.hint = 'Uçak gemisi kaybedildi; görev başarısız'; this.finish(false); return; }
     if (S.phase === 'launch') {
@@ -96,6 +149,7 @@ export class Camp {
       for (let i = 0; i < (M.pursuers || 0); i++) {
         const e = this.spawn(1, this.foe(), 2300 + i * 280, M.skill || .7);
         e.skill = Math.max(e.skill, M.skill || .7);
+        e.aiRole = i % 2 ? 'raider' : 'interceptor';
       }
       if (S.phase === 'combat') this.wave();
     }

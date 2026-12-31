@@ -25,8 +25,10 @@ GitHub Pages dagitimi `.github/workflows/pages.yml` ile `main` dalina her push't
 ## Rota ve fotograf
 - `js/rota.js`: serbest ucusta iki havalimani (kalkis ve varis) ve bitis kosulu. `js/foto.js`: fotograf makinesi (O), yildizlar, albumun kaydi (localStorage `su5`).
 - Agirlik hissi: `main.js` icinde `hv` suzgeci ve kamera; ayarlardaki `agir` yalniz kamerayi etkiler.
-- Ana menudeki `Gorevler`: 12 ayri sorti; silahsiz kiyi kesfi, kacis ve arama-kurtarma, birden cok dusman dalgali hava savunmasi, as pilotla duello ve kesif-sonrasi muharebe. Her kartta brifing ve gorev adimlari vardir. Rota isaretleri goreve gore degisir; eskort gorevlerinde kanat arkadaslarinin en az biri sag kalmalidir. Butun sortiler ucak gemisinde baslar ve guvertede guvenli durusla tamamlanir.
-- `js/main.js`: dusman pilotlari hedef secimi, kursun onleme noktasi, tehdit analizi, kisa savunma manevrasi ve atis sonrasi acilma manevrasi uygular; yakin mesafede surekli daire cizmek yerine yeniden saldiriya hazirlanir.
+- Ana menudeki `Gorevler`: 14 sorti; silahsiz kesif/kacis, arama-kurtarma, eskort, cok dalgali it dalasi ve gemi ucaksavar savunmasi. Ucus sortileri ucak gemisinden kalkar ve guverteye guvenli inisle biter. `Celik Kalkan` ve `Gece Konvoyu` gorevlerinde muhrip taretini fareyle nisan alip sol tikla ates ederek dogrudan yonet; bu gorevler ucak ucusunu dondurur. Rota, ruzgar ve dusman dalgasi duzeni sortiden sortiye degisir.
+- Gorev performansi ucak hasari, hayatta kalan kanat arkadaslari ve imha edilen hedeflere gore 1-3 yildizla degerlendirilir. Itibar, sortiler, basari/kayip, toplam dusurme, gorev basina en iyi derece ve rutbe rozetleri yerel olarak `localStorage` icinde `su7` anahtariyla saklanir; onceki `su3` en iyi sure kayitlari korunur. Gunluk/haftalik meydan okumalar eklenmemistir.
+- Ana menu ve `Garaj`: ucak secimi ile modifikasyon hangar ortaminda acilir; secilen ucak hangarda park halinde gorunur. Hangar geometrisi `js/hangar.js` icinde uretilir, ucak modelleri ve modifikasyonlar mevcut garajdan kullanilir.
+- `js/main.js`: dusman pilotlari onleme, kanat koruma, saldiri gecisleri ve agir hasarda geri cekilme rollerine gore hareket eder; kursun onleme noktasi ve tehdit analizi de kullanilir.
 - `js/phys.js`: suya temas eden ucak govdesi dalga yuzeyinin egimini hesaba katar; batma, surtunme, planing ve temas kuvvetleri ucagin hizina ve suya giris acisina gore degisir.
 
 ## Arazi grafikleri (Blender)
