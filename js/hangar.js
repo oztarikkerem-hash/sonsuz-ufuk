@@ -9,7 +9,10 @@ export function createHangar(g, center, floorY, org) {
   const add = (mesh, x, y, z, material, shadow = true) => { mesh.position.set(x, y, z); mesh.material = material; mesh.castShadow = shadow; mesh.receiveShadow = true; root.add(mesh); parts.push(mesh); return mesh; };
   const box = (w, h, d, x, y, z, material, rz = 0) => { const list = boxes.get(material) || []; list.push({ w, h, d, x, y, z, rz }); boxes.set(material, list); };
 
-  add(new THREE.Mesh(new THREE.PlaneGeometry(224, 310), concrete), 0, .12, 0, concrete, false).rotation.x = -Math.PI / 2;
+  add(new THREE.Mesh(new THREE.PlaneGeometry(420, 460), concrete), 0, .06, 0, concrete, false).rotation.x = -Math.PI / 2;
+  for (const x of [-198, 198]) box(1.2, .08, 420, x, .14, 0, yellow);
+  for (const z of [-218, 218]) box(390, .08, 1.2, 0, .14, z, yellow);
+  for (let z = -198; z <= 198; z += 24) box(1.4, .08, 12, 0, .16, z, yellow);
   box(6, 32, 310, -112, 16, 0, wall); box(6, 32, 310, 112, 16, 0, wall);
   box(224, 32, 6, 0, 16, -155, wall);
   box(48, 24, 6, -88, 12, 155, wall); box(48, 24, 6, 88, 12, 155, wall); box(128, 8, 6, 0, 28, 155, wall);
